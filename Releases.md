@@ -6,7 +6,7 @@
 2. Open **Actions → Release firmware → Run workflow** on GitHub.
 3. Choose the branch to release, then enter a version such as **`0.2.0`**. Use three numbers only: no `v`, commit suffix, or `beta` text.
 4. Click **Run workflow**. The selected commit's first seven hex characters are appended automatically: tag `v0.2.0.54e0d8d-beta`, title **Form8 Firmware 0.2.0.54e0d8d Beta**.
-5. Wait for the run to finish. All seven boards' update/factory images and checksums are built before a draft is created. The files are uploaded before that draft is published as a prerelease. On the web flasher, select **Show prereleases**; its cache may take five minutes to refresh.
+5. Wait for the run to finish. All configured targets' update/factory images and checksums are built before a draft is created. The files are uploaded before that draft is published as a prerelease. On the web flasher, select **Show prereleases**; its cache may take five minutes to refresh.
 
 The workflow creates a lightweight tag pointing to the exact checked-out commit. It will not reuse a tag pointing elsewhere or overwrite an already-published beta. Failed builds publish nothing. Upload/publishing failures leave a draft that **Re-run failed jobs** can resume. The repository's built-in token handles tag creation, assets, and publishing; no additional secret is needed.
 
