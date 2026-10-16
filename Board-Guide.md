@@ -135,3 +135,18 @@ The board tests exercise pin routing, radio initialization/error propagation, RF
 - [LILYGO T3-S3 specifications and pin maps](https://github.com/Xinyuan-LilyGO/documentation/blob/master/en/products/t3-series/t3-s3/index.md)
 
 The board-specific constants live in `include/BoardConfig.h`; radio setup lives in `include/Board.h`; build environments are in `platformio.ini`.
+
+## TX power settings
+
+**Radio setup → TX power** uses dBm, a logarithmic power unit: 14 dBm is about 25 mW, 20 dBm is 100 mW, and 22 dBm is about 158 mW. Enter a whole number. The radio reports its supported range, and both the settings form and firmware enforce that board's limit.
+
+| Board target | Allowed setting | Meaning |
+|---|---|---|
+| Heltec V3, XIAO S3 + Wio-SX1262, T3-S3 SX1262 | 2–22 dBm | SX1262 transmit power setting |
+| Heltec V4.2 and V4.3 | 2–22 dBm | **TX chip drive**: SX1262 setting before the board's external amplification, not final antenna output |
+| T3-S3 SX1276 | 2–20 dBm | SX1276 transmit power setting |
+| T-Beam BPF | 2–10 dBm | Board-specific VHF limit |
+
+The default remains 14 dBm on UHF boards and 10 dBm on T-Beam BPF. Existing valid saved values are preserved; an out-of-range saved value is clamped to the supported range during startup.
+
+The chip limits follow [Semtech's SX1262/SX1276 specifications](https://www.semtech.com/uploads/design-support/semtech-products-shortform-catalog-web.pdf). Heltec V4 includes external amplification; [Heltec describes the high-power board as up to 28 dBm](https://heltec.org/project/wifi-lora-32-v4/). Form8 does not currently calibrate or convert the V4 chip setting into measured antenna-port power. The 22 dBm setting is not a claim of 22 dBm final output on that board. Physical output still needs RF measurement.
