@@ -44,7 +44,7 @@ These intervals describe when work becomes eligible or is queued, not guaranteed
 
 ## What happens on Wi-Fi instead of LoRa?
 
-The phone/laptop webpage checks radio status every **2 seconds**. Clicking **Refresh data**, reading a message, editing a draft, updating the LCD, and measuring battery voltage do not themselves broadcast a LoRa packet. Sending a form, joining an incident, saving radio configuration, and manually acknowledging a form have the radio effects described above.
+The phone/laptop webpage checks radio status every **2 seconds**. On connection, reconnection, a radio switch, or a detected reboot, it automatically sets the radio clock from the connected device. Failed time sync retries after **10 seconds**; ordinary polls do not repeatedly set time. Time sync is a local Wi-Fi HTTP request and does not transmit a LoRa packet. Clicking **Refresh data**, reading a message, editing a draft, updating the LCD, and measuring battery voltage do not themselves broadcast a LoRa packet. Sending a form, joining an incident, saving radio configuration, and manually acknowledging a form have the radio effects described above.
 
 The Wi-Fi hotspot has its own discovery beacons, independent of LoRa: the pinned Arduino framework uses a **100-TU beacon interval**, approximately **102 ms**, while the hotspot is running. Wi-Fi association, connection maintenance, and webpage requests also generate Wi-Fi traffic. Those are not included in the LoRa TX/RX counters or the LoRa schedules above.
 
