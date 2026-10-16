@@ -29,3 +29,7 @@ Disconnect all Wi-Fi clients to show the Wi-Fi credentials again. The battery ic
 ## Automatic time sync
 
 Whenever the app connects or reconnects to a radio, it sets the radio’s clock from the phone or laptop automatically. It also detects a radio restart or a switch to a different radio. Normal two-second data refreshes do not repeatedly reset the clock. A failed time update is retried after ten seconds while the radio remains connected. The manual **Set radio time from this device** button remains available in Radio setup. This uses local Wi-Fi HTTP requests and does not broadcast over LoRa. Make sure your phone or laptop’s clock is correct.
+
+## Light and dark mode
+
+Open **Radio setup** (gear icon) and choose **Appearance**: **System (device default)**, **Light**, or **Dark**. System follows your phone or laptop's appearance setting. Your choice applies immediately to every tab and is saved in this browser on this device; you do not need to click Save settings. It works offline and does not change radio settings or send any radio traffic.
