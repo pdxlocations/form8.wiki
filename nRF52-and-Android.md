@@ -101,3 +101,7 @@ Outputs:
 The release workflow builds both alongside the ESP32 targets. The nRF source/configuration lives in `firmware/nrf52/`, `config/nrf52.ini`, and `config/nrf52-targets.json`. Android transport code lives in `android/app/src/main/java/org/form8/radio/`; RPC framing and storage/API adaptation live in `companion/radio-rpc.js` and `companion/nrf-api.js`.
 
 Pin maps were checked against the [upstream board variants](https://github.com/meshtastic/firmware/tree/develop/variants/nrf52840); runtime uses Form8's own protocol, not Meshtastic. USB/BLE support uses [Adafruit's nRF52 Arduino core](https://github.com/adafruit/Adafruit_nRF52_Arduino) and the Nordic UART service.
+
+## Download from the web flasher
+
+Open [form8.pdxlocs.com](https://form8.pdxlocs.com), select your release and exact nRF board, choose UF2 or HEX, and download/verify/save the image. This also works in browsers without Web Serial. The site downloads nRF files; install them using the bootloader/programmer instructions above. See [Web Flasher](Web-Flasher) for the full steps.
