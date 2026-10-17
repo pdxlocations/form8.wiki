@@ -40,10 +40,12 @@ The T1000-E magnetic cable normally does **not** expose a USB CDC data connectio
 
 This is an installable **development APK**, signed with a public development key checked into this project. It is not a production-signed or Play Store app. Development builds use the same key so installing an update can preserve app data. Do not use that public key for production signing. A production build needs a private signing key and its own release process. Android 6 / API 23 is the minimum; device verification remains necessary.
 
+For ESP32 Bluetooth with Wi-Fi handoff, use the [Bluetooth guide](https://github.com/pdxlocations/form8/wiki/Bluetooth). ESP32 keeps bodies on the node; the companion-owned storage behavior below applies to nRF52840.
+
 ## Connect over Bluetooth
 
 1. Turn on the radio and the phone's Bluetooth.
-2. In **Settings → Radio connection**, choose **Bluetooth (nRF52)**.
+2. In **Settings → Radio connection**, choose **Bluetooth (ESP32 / nRF52)**.
 3. Tap **Find radios** and allow **Nearby devices** permission. Android 11 and earlier also need location permission and Location enabled for BLE discovery.
 4. Select `Form8-xxxxxx`, then tap **Connect**. Pairing in Android's Bluetooth settings is not required.
 5. Wait for the connected board name and node ID. Set your callsign, matching frequency/modem settings, and **Enable radio transmission**, then save.
