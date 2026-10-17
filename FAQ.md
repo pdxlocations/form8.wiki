@@ -85,4 +85,4 @@ Yes. Nine nRF52840 targets use Bluetooth or USB CDC serial with the Android comp
 
 ## Which firmware does my RAK4631 need?
 
-Double-press Reset and read the **SoftDevice** line in `INFO_UF2.TXT`. **S140 6.1.1** needs `form8-rak4631-s140-6-1-1.uf2`; **S140 7.3.0** needs `form8-rak4631.uf2`. The bootloader version (for example, 0.4.2) is a separate number. The 6.1.1 build works with that stock setup without a bootloader upgrade. [Complete selection and installation steps](nRF52-and-Android#which-rak4631-firmware-should-i-install).
+Double-press Reset and read the **SoftDevice** line in `INFO_UF2.TXT`. **S140 6.1.1** needs `form8-rak4631-s140-6-1-1.uf2`; **S140 7.3.0** needs `form8-rak4631.uf2`. The bootloader version (for example, 0.4.2) is a separate number. The flasher requires an explicit matching SoftDevice selection for every nRF target and blocks unchecked or mismatched downloads. The 6.1.1 build works with that stock setup without a bootloader upgrade. [Complete selection and installation steps](nRF52-and-Android#which-rak4631-firmware-should-i-install).
