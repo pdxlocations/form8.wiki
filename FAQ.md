@@ -82,3 +82,7 @@ Yes. SX1262 targets accept 2–22 dBm, SX1276 accepts 2–20 dBm, and T-Beam BPF
 ## Can I use an nRF52 board?
 
 Yes. Nine nRF52840 targets use Bluetooth or USB CDC serial with the Android companion. The app holds the interface and message bodies; keep it open for durable receiving and ACKs. There is no Wi-Fi hotspot on these targets. See [nRF52 and Android](https://github.com/pdxlocations/form8/wiki/nRF52-and-Android) for compatible boards, bootloader prerequisites, and APK installation.
+
+## Which firmware does my RAK4631 need?
+
+Double-press Reset and read the **SoftDevice** line in `INFO_UF2.TXT`. **S140 6.1.1** needs `form8-rak4631-s140-6-1-1.uf2`; **S140 7.3.0** needs `form8-rak4631.uf2`. The bootloader version (for example, 0.4.2) is a separate number. The 6.1.1 build works with that stock setup without a bootloader upgrade. [Complete selection and installation steps](nRF52-and-Android#which-rak4631-firmware-should-i-install).
