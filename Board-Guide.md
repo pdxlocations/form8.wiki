@@ -111,7 +111,7 @@ Then send `wifi` with a newline if you missed the startup credentials.
 npm run build:firmware
 ```
 
-This builds all seven ESP32 targets, including the experimental T-Beam BPF, and writes:
+This builds all twelve ESP32 targets, including the experimental T-Beam BPF, and writes:
 
 - `dist/form8-esp32-firmware.zip` — the complete app-only binary bundle.
 - `dist/firmware/form8-TARGET.bin` — one app image per target.
@@ -144,9 +144,11 @@ This builds LittleFS and merges each board's actual bootloader, partition table,
 
 See [Publishing firmware releases](https://github.com/pdxlocations/form8/wiki/Releases) for the automatic beta button and release builds.
 
-## nRF boards excluded
+## nRF52840 boards
 
-As requested, no nRF52 targets are added: Heltec Mesh Node T096/T114, Seeed Tracker T1000-E, RAK4631, WisMesh Tag, T-Echo, Wio Tracker L1, Seeed Solar Node, and XIAO nRF52 Kit are excluded. They need a separate platform and client-transport port rather than this ESP32 Wi-Fi firmware.
+There are **nine separate nRF52840 targets** for RAK4631, WisMesh Tag, T-Echo, Heltec T114/T096, Seeed T1000-E, Wio Tracker L1, Solar Node, and the XIAO nRF52840 standalone Wio-SX1262 kit. They use Bluetooth or USB serial with the Android companion; message storage and the UI live in the app. See [nRF52 and Android setup](https://github.com/pdxlocations/form8/wiki/nRF52-and-Android) for exact variants, UF2 bootloader/SoftDevice requirements, and APK installation.
+
+Build with `npm run build:nrf52` and `npm run build:android`. Outputs are `dist/form8-nrf52-firmware.zip` and `dist/form8-android-debug.apk`. nRF images are application-only UF2/HEX files, not ESP32 factory images. Hardware testing is still required.
 
 ## Verification
 
