@@ -7,7 +7,7 @@ In a message, **Human Ack** lists every callsign that manually acknowledged it, 
 - **Back to traffic** returns to your list page.
 - **Previous message / Next message** appear when another message is available in that view, including across pages.
 - **Acknowledge** records your station's human acknowledgment.
-- **Reply** starts a new form linked to the original. Enter your response and send it.
+- **Reply** appears on received forms. It opens Compose, focuses the response box, addresses the reply to the original sender’s callsign, and links it to the original form. Broadcast replies use your callsign in From. Enter your response and send it. Your own forms offer **Correction** instead of Reply. If the local draft cannot be saved, a visible error explains why.
 - **Correction** copies the original into a new draft, prefixes the subject with `Correction:`, and links it to the original. Make your changes and send it.
 
 **Sent forms cannot be edited.** For example, if you sent “Bring 10 chairs” but meant 20, use **Correction**, change the text to “Bring 20 chairs,” and send the new form. The original remains available.
