@@ -97,3 +97,8 @@ In **Incidents**, **Leave** stops participating while keeping data. **Remove inc
 ### Does every node relay packets?
 
 No. **Radio setup → Enable packet relaying** defaults to off. Enable it on nodes that need to bridge a gap or extend coverage. Nodes with it off can still send, receive, acknowledge, and serve requested stored forms. To advertise your active incident immediately, use **Incidents → Announce incident**, or **Announce** beside its saved entry.
+
+
+### Can I manually acknowledge my own form?
+
+No. Only receiving stations can human-acknowledge a form. Its originating node is labeled Origin instead. The app and radio enforce this by node ID, including after a callsign change. Old originator human ACKs are hidden and are not repeated.

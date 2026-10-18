@@ -47,3 +47,5 @@ The reader uses one color-coded matrix, with **Station**, **Radio**, and **Human
 A **repair responder** is any node holding a saved form body that sends it when another node requests a missing copy. It need not be the original sender or a dedicated repeater. Packet relaying controls forwarding; answering requests for a locally stored form remains available even with relaying off.
 
 Broadcasts clear their overall Pending/outgoing status after one remote station acknowledges a saved copy. Individual stations can still show Pending or Pending · offline in the matrix. Callsign-addressed forms require that recipient’s ACK. This same rule controls automatic full-form retries and the outgoing count on the app and ESP32 LCD.
+
+Only receiving stations can manually acknowledge a form. The originating node has no Acknowledge button, and the radio/companion APIs reject attempts to acknowledge its own form. This uses the stable node ID, so changing a callsign does not change ownership. Historical originator human ACKs are omitted from the matrix and summary and are not repeated by ACK recovery. Replies and corrections have their own originating nodes.

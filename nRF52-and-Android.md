@@ -119,3 +119,5 @@ Pin maps were checked against the [upstream board variants](https://github.com/m
 ## Download from the web flasher
 
 Open [form8.pdxlocs.com](https://form8.pdxlocs.com), select your release and exact nRF board, choose UF2 or HEX, and download/verify/save the image. This also works in browsers without Web Serial. The site downloads nRF files; install them using the bootloader/programmer instructions above. See [Web Flasher](Web-Flasher) for the full steps.
+
+For origin-aware manual acknowledgments, update the firmware and Android app together. The companion now includes each form’s origin in the radio index. A radio with the new protection rejects ACKs when the origin is unknown and asks for the current app. Use the same SoftDevice-matched firmware profile as before.
