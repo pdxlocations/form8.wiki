@@ -34,6 +34,6 @@ Open **Incidents** and join a nearby or saved incident. Your radio has one activ
 
 ## Archive, remove, or leave
 
-An open message has an **Archive or remove** section. **Archive on this device** keeps a verified copy in Device archive and removes the body from normal Traffic. **Remove message…** removes it without creating an archive. Both keep existing device archives and other nodes’ copies. **Show archived and removed entries** reveals retained delivery history.
+Each Traffic row has **Open**, **Archive**, and **Remove…** buttons, so cleanup does not require opening the message. An open message also has an **Archive or remove** section. **Archive on this device** keeps a verified copy in Device archive and removes the body from normal Traffic. **Remove message…** removes it without creating an archive. Both keep existing device archives and other nodes’ copies. **Show archived and removed entries** reveals retained delivery history.
 
 In **Incidents**, **Leave** stops participation while keeping messages. **Remove incident…** deletes that incident’s local forms and chat, leaving first if it is active. [Cleanup and backup instructions](Archives).

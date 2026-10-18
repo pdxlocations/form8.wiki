@@ -89,6 +89,6 @@ Double-press Reset and read the **SoftDevice** line in `INFO_UF2.TXT`. **S140 6.
 
 ## How do I remove old messages and incidents?
 
-In an open Traffic message, **Archive on this device** keeps a verified copy in Device archive; **Remove message…** removes it without making a new archive. Both hide the entry from normal Traffic. **Show archived and removed entries** reveals the retained delivery history.
+In the Traffic list, **Archive** saves a verified device copy and **Remove…** removes the message without making an archive. Both appear beside **Open**. The same actions are available inside the message. Both hide the entry from normal Traffic. **Show archived and removed entries** reveals the retained delivery history.
 
 In **Incidents**, **Leave** stops participating while keeping data. **Remove incident…** deletes that incident’s local forms, delivery records, and chat; if active, it leaves first. Saved device archives and other nodes’ copies are kept. [Complete cleanup instructions](Archives).
