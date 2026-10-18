@@ -37,3 +37,11 @@ Open **Incidents** and join a nearby or saved incident. Your radio has one activ
 Each Traffic row has **Open**, **Archive**, and **Remove…** buttons, so cleanup does not require opening the message. An open message also has an **Archive or remove** section. **Archive on this device** keeps a verified copy in Device archive and removes the body from normal Traffic. **Remove message…** removes it without creating an archive. Both keep existing device archives and other nodes’ copies. **Show archived and removed entries** reveals retained delivery history.
 
 In **Incidents**, **Leave** stops participation while keeping messages. **Remove incident…** deletes that incident’s local forms and chat, leaving first if it is active. [Cleanup and backup instructions](Archives).
+
+## Reading messages and acknowledgments
+
+Opening a form shows its contents as soon as they arrive; saving the read marker follows afterward. While the form is open, automatic refreshes update its delivery metadata without repeatedly downloading the immutable message body. A changed body checksum or missing list entry causes a fresh fetch. A failed read-marker save leaves the message visible and reports the error; it does not silently mark it read.
+
+The reader uses one color-coded matrix, with **Station**, **Radio**, and **Human** columns. **Origin** is blue, **Received** is teal, a human **Acknowledged** cell is green, **Pending** is amber, and offline/unacknowledged cells are gray. Text labels remain visible in both light and dark mode. Your own saved acknowledgment appears in the matrix too. The separate Radio Ack and Human Ack summary boxes have been removed.
+
+A **repair responder** is any node holding a saved form body that sends it when another node requests a missing copy. It need not be the original sender or a dedicated repeater. Packet relaying controls forwarding; answering requests for a locally stored form remains available even with relaying off.
