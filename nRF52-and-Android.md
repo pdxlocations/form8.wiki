@@ -78,7 +78,7 @@ USB serial currently supports the native **USB CDC** interface in these nRF buil
 
 ## What happens when the phone disconnects?
 
-- The radio keeps its callsign, incident, radio profile, and transmission settings in internal flash. It can still discover peers, broadcast a fresh onboard position on its configured interval, and **relay packets for its selected incident**.
+- The radio keeps its callsign, incident, radio profile, and transmission settings in internal flash. It can still discover peers, broadcast a fresh onboard position on its configured interval, and **relay packets for its selected incident when Enable packet relaying is on** (off by default).
 - Message bodies live in Android storage. Without the companion, the radio cannot durably receive a new form/chat event, ACK its storage, repair stored bodies for other nodes, or run the companion's full-message retries. Bluetooth advertising continues for reconnection.
 - Keep Form8 **open in the foreground** for reliable receiving. There is no Android foreground service; locking the phone, switching apps, or battery optimization can suspend reception and storage/ACK processing.
 - On reconnect, the app reloads its record index, saves pending received bodies, and resumes applicable delivery attempts. A radio ACK is queued only **after the app validates and commits the body to IndexedDB**. Up to three complete incoming bodies wait in radio RAM; reset/power loss can remove those uncommitted bodies, which have not been ACKed.

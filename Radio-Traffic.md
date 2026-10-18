@@ -66,7 +66,7 @@ Android polls its USB/Bluetooth status link every **2.5 seconds** in addition to
 
 The companion schedules form retries after final-transmission events at **60, 300, then 900 seconds**, and **900 seconds** thereafter until required radio receipts arrive. Chat gets an initial attempt and at most two retries, **15 then 45 seconds** after completion, and stops on any remote chat ACK. A missing completion notification or interrupted link lets the companion requeue a body after a **120-second** local watchdog; existing jobs coalesce by ID. Reconnection clears local in-flight tracking and resumes eligible durable records. These timers require the companion to run; they are not background Android service guarantees.
 
-Without Android, a configured nRF radio can continue relaying and sending Hellos/onboard positions. It does not durably receive new bodies, advertise/serve the phone's stored bodies, or run full-body retries. Bluetooth discovery uses connectable Nordic UART advertising at a fast **20 ms** interval, then **152.5 ms** after the core's fast-advertising timeout; USB polls are not RF traffic.
+Without Android, a configured nRF radio can continue relaying (if enabled) and sending Hellos/onboard positions. It does not durably receive new bodies, advertise/serve the phone's stored bodies, or run full-body retries. Bluetooth discovery uses connectable Nordic UART advertising at a fast **20 ms** interval, then **152.5 ms** after the core's fast-advertising timeout; USB polls are not RF traffic.
 
 ## ESP32 Bluetooth client traffic
 
