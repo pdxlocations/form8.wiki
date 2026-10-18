@@ -26,13 +26,13 @@ No. Forms are text-only. Optional coordinates are supported.
 
 ## How do I know a message arrived?
 
-Look for **Radio ACK** from the intended station. That means its radio saved the form. The **Manually acknowledged by** list shows every station with a saved manual acknowledgment, including your own. An unknown callsign is shown as its node ID. A local save or a cleared unread indicator is not a remote receipt.
+Look for **Radio ACK** from the intended station. That means its radio saved the form. The matrix’s **Human** column shows each station’s saved manual acknowledgment, including your own. An unknown callsign is shown as its node ID. A local save or a cleared unread indicator is not a remote receipt.
 
 ## How long does delivery take?
 
 There is no guaranteed delivery time. It depends on message length, radio settings, signal conditions, relays, and other traffic. Short messages require less airtime.
 
-Pending local messages are retried automatically: an initial send, followed by waits of **1 minute**, **5 minutes**, and **15 minutes** after completed transmissions. Further retries stay at 15-minute intervals until the required radio receipts arrive. A busy channel, Radio transmission set to Off, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
+Pending local messages are retried automatically: an initial send, followed by waits of **1 minute**, **5 minutes**, and **15 minutes** after completed transmissions. Further retries stay at 15-minute intervals until the first remote ACK arrives for a broadcast, or the named recipient ACKs an addressed form. A busy channel, Radio transmission set to Off, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
 
 ## Who receives a broadcast? Who receives an addressed message?
 
