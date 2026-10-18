@@ -32,7 +32,7 @@ Look for **Radio ACK** from the intended station. That means its radio saved the
 
 There is no guaranteed delivery time. It depends on message length, radio settings, signal conditions, relays, and other traffic. Short messages require less airtime.
 
-Pending local messages are retried automatically: an initial send, followed by waits of **1 minute**, **5 minutes**, and **15 minutes** after completed transmissions. Further retries stay at 15-minute intervals until the required radio receipts arrive. A busy channel, paused transmission, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
+Pending local messages are retried automatically: an initial send, followed by waits of **1 minute**, **5 minutes**, and **15 minutes** after completed transmissions. Further retries stay at 15-minute intervals until the required radio receipts arrive. A busy channel, Radio transmission set to Off, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
 
 ## Who receives a broadcast? Who receives an addressed message?
 
