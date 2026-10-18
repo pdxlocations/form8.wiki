@@ -32,7 +32,7 @@ Look for **Radio ACK** from the intended station. That means its radio saved the
 
 There is no guaranteed delivery time. It depends on message length, radio settings, signal conditions, relays, and other traffic. Short messages require less airtime.
 
-Pending local messages are retried automatically: an initial send plus up to three quick retries spaced three seconds after the previous complete transmission, then waits of **1 minute**, **5 minutes**, and **15 minutes**. Further retries stay at 15-minute intervals until the required radio receipts arrive. A busy channel, paused transmission, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
+Pending local messages are retried automatically: an initial send, followed by waits of **1 minute**, **5 minutes**, and **15 minutes** after completed transmissions. Further retries stay at 15-minute intervals until the required radio receipts arrive. A busy channel, paused transmission, or queued traffic can delay these attempts. See [all automatic traffic and retry rules](https://github.com/pdxlocations/form8/wiki/Radio-Traffic).
 
 ## Who receives a broadcast? Who receives an addressed message?
 
@@ -44,7 +44,7 @@ Yes. Compatible Form8 radios can forward packets through multiple hops. Actual r
 
 ## Why does a station still show Pending when it is offline?
 
-Known stations remain on a message's tracked list, even when they stop announcing themselves. This avoids treating an absent station as a successful delivery. A station is shown offline after **10 minutes** without an announcement. This allows several missed announcements at the quieter 2–2½ minute interval.
+Known stations remain on a message's tracked list, even when they stop announcing themselves. This avoids treating an absent station as a successful delivery. A station is shown offline after **90 minutes** without a valid packet carrying its origin ID. Routine announcements are hourly (60–65 minutes with jitter); relayed packets and repair responses can keep an origin recently heard even if its original station is absent. Use the Nodes tab to inspect last-heard time and last-hop signal readings.
 
 ## Where are drafts, messages, and archives saved?
 
@@ -92,3 +92,8 @@ Double-press Reset and read the **SoftDevice** line in `INFO_UF2.TXT`. **S140 6.
 In the Traffic list, **Archive** saves a verified device copy and **Remove…** removes the message without making an archive. Both appear beside **Open**. The same actions are available inside the message. Both hide the entry from normal Traffic. **Show archived and removed entries** reveals the retained delivery history.
 
 In **Incidents**, **Leave** stops participating while keeping data. **Remove incident…** deletes that incident’s local forms, delivery records, and chat; if active, it leaves first. Saved device archives and other nodes’ copies are kept. [Complete cleanup instructions](Archives).
+
+
+### Does every node relay packets?
+
+No. **Radio setup → Enable packet relaying** defaults to off. Enable it on nodes that need to bridge a gap or extend coverage. Nodes with it off can still send, receive, acknowledge, and serve requested stored forms. To advertise your active incident immediately, use **Incidents → Announce incident**, or **Announce** beside its saved entry.
