@@ -49,3 +49,11 @@ A **repair responder** is any node holding a saved form body that sends it when 
 Broadcasts clear their overall Pending/outgoing status after one remote station acknowledges a saved copy. Individual stations can still show Pending or Pending · offline in the matrix. Callsign-addressed forms require that recipient’s ACK. This same rule controls automatic full-form retries and the outgoing count on the app and ESP32 LCD.
 
 Only receiving stations can manually acknowledge a form. The originating node has no Acknowledge button, and the radio/companion APIs reject attempts to acknowledge its own form. This uses the stable node ID, so changing a callsign does not change ownership. Historical originator human ACKs are omitted from the matrix and summary and are not repeated by ACK recovery. Replies and corrections have their own originating nodes.
+
+## Resending your own form
+
+Open a form originated by the connected node and click **Resend**. Join that form’s incident and set **Radio transmission → On** first. The original body must still be stored on the node or companion; archived/removed bodies cannot be resent from Traffic. Other nodes’ forms do not have this button, and the APIs enforce ownership by node ID.
+
+Resend queues the original form with the same ID, contents, destination, timestamp and checksum. It does not create a new message or erase radio/human receipts. An already-acknowledged form can be explicitly resent; it keeps its Radio ACK status. A resend coalesces with an already-queued transmission of that form. It respects channel availability and transmission controls, and does not bypass the radio scheduler. A failed/full queue reports an error. If you need to change the message, use Correction instead.
+
+Update firmware and Android app together for Resend. Existing receivers can accept the same wire format without changes.
