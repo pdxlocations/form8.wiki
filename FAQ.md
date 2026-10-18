@@ -36,7 +36,7 @@ Pending local messages are retried automatically: an initial send, followed by w
 
 ## Who receives a broadcast? Who receives an addressed message?
 
-Radios with the same active incident and compatible radio settings can store and relay both. A broadcast waits for receipts from tracked stations, or at least one remote station if none were known. A callsign-addressed message waits for that callsign's receipt. Neither is private.
+Radios with the same active incident and compatible radio settings can store and relay both. A broadcast is radio-acknowledged after the first remote station confirms a saved copy. That clears its pending/outgoing indicator and stops full-form retries even if other tracked stations are offline. The matrix still shows each station’s individual receipt status. A callsign-addressed message waits for that callsign's receipt. Neither is private.
 
 ## Can radios relay messages through other radios?
 
@@ -44,7 +44,7 @@ Yes. Compatible Form8 radios can forward packets through multiple hops. Actual r
 
 ## Why does a station still show Pending when it is offline?
 
-Known stations remain on a message's tracked list, even when they stop announcing themselves. This avoids treating an absent station as a successful delivery. A station is shown offline after **90 minutes** without a valid packet carrying its origin ID. Routine announcements are hourly (60–65 minutes with jitter); relayed packets and repair responses can keep an origin recently heard even if its original station is absent. Use the Nodes tab to inspect last-heard time and last-hop signal readings.
+Known stations remain on a message's tracked list, even when they stop announcing themselves. A missing station stays Pending in the matrix so you can distinguish individual reception from the overall broadcast status. It does not keep a broadcast pending after another station has acknowledged. A station is shown offline after **90 minutes** without a valid packet carrying its origin ID. Routine announcements are hourly (60–65 minutes with jitter); relayed packets and repair responses can keep an origin recently heard even if its original station is absent. Use the Nodes tab to inspect last-heard time and last-hop signal readings.
 
 ## Where are drafts, messages, and archives saved?
 

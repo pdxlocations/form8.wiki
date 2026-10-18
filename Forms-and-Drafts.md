@@ -45,3 +45,5 @@ Opening a form shows its contents as soon as they arrive; saving the read marker
 The reader uses one color-coded matrix, with **Station**, **Radio**, and **Human** columns. **Origin** is blue, **Received** is teal, a human **Acknowledged** cell is green, **Pending** is amber, and offline/unacknowledged cells are gray. Text labels remain visible in both light and dark mode. Your own saved acknowledgment appears in the matrix too. The separate Radio Ack and Human Ack summary boxes have been removed.
 
 A **repair responder** is any node holding a saved form body that sends it when another node requests a missing copy. It need not be the original sender or a dedicated repeater. Packet relaying controls forwarding; answering requests for a locally stored form remains available even with relaying off.
+
+Broadcasts clear their overall Pending/outgoing status after one remote station acknowledges a saved copy. Individual stations can still show Pending or Pending · offline in the matrix. Callsign-addressed forms require that recipient’s ACK. This same rule controls automatic full-form retries and the outgoing count on the app and ESP32 LCD.
