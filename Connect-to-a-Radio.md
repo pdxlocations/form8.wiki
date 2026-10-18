@@ -2,7 +2,7 @@
 
 **Android Bluetooth:** ESP32 can also use [paired Bluetooth with automatic Wi-Fi handoff](https://github.com/pdxlocations/form8/wiki/Bluetooth). nRF52840 uses [Bluetooth or USB serial with the companion](https://github.com/pdxlocations/form8/wiki/nRF52-and-Android). The Wi-Fi instructions below apply to ESP32.
 
-The workspace uses seven icon buttons that fit across a phone screen: **pencil = Compose**, **envelope = Traffic**, **speech bubble = Chat**, **flag = Incidents**, **folded map = Map**, **archive box = Device archive**, and **gear = Radio setup**. On a computer, hover over an icon to see its name. Screen readers announce each button's name.
+The workspace uses eight icon buttons that fit across a phone screen: **pencil = Compose**, **envelope = Traffic**, **speech bubble = Chat**, **flag = Incidents**, **connected circles = Nodes**, **folded map = Map**, **archive box = Device archive**, and **gear = Radio setup**. On a computer, hover over an icon to see its name. Screen readers announce each button's name.
 
 1. Power on the radio.
 2. In your phone or laptop's Wi-Fi settings, connect to the network shown on the radio, such as `form8-abcd`.
@@ -45,3 +45,11 @@ Whenever the app connects or reconnects to a radio, it sets the radio’s clock 
 Open **Radio setup** (gear icon) and choose **Appearance**: **System (device default)**, **Light**, or **Dark**. System follows your phone or laptop's appearance setting. Your choice applies immediately to every tab and is saved in this browser on this device; you do not need to click Save settings. It works offline and does not change radio settings or send any radio traffic.
 
 For automatic GPS positioning, ten-minute position sharing, and downloading maps before going offline, see [Location sharing and offline maps](Map-and-Location).
+
+## Nodes tab
+
+Open **Nodes** (connected circles) to see this radio and up to 31 recently heard node origins, across incidents. Each entry shows callsign, node ID, last advertised incident name/ID, online status, last-heard local date/time and elapsed time, RSSI in dBm and SNR in dB. Every valid received Form8 packet updates its origin’s last-heard reading, including duplicate packets. A node is offline after 15 minutes of silence; entries stay until evicted by more recently heard nodes or the radio restarts. An unheard or out-of-range node cannot appear, and names stay unknown until an announcement arrives.
+
+A **Direct packet** reading came directly from that origin. For a **Relayed packet (last hop)**, RSSI/SNR measure the relay’s signal arriving here; the protocol does not identify that last-hop relay. These readings cannot measure the original station’s direct signal. The connected radio has no self RSSI/SNR. Older firmware reports readings as unavailable; update the firmware to populate them. Refresh data and automatic UI polling do not transmit LoRa packets.
+
+**Radio setup → Enable packet relaying** defaults to on. Turn it off for client nodes that do not need to extend coverage. See [Radio traffic](Radio-Traffic) for the reduced synchronization and form retry schedules.
