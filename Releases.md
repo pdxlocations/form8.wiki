@@ -26,6 +26,19 @@ If a release-event build fails, check the Actions log. No upload step runs until
 
 ## Android and nRF assets
 
-The workflow also builds all nine environments in `platformio-nrf52.ini` and packages `form8-nrf52-firmware.zip`, individual application-only UF2/HEX files, and `SHA256SUMS-NRF52`. It builds and lints `form8-android-debug.apk`, then attaches it with its checksum. All builds finish before a manually triggered draft beta is created/published. The Android APK uses the checked-in public development key so development updates can preserve data; production signing is a separate process.
+The workflow also builds all configured environments in `platformio-nrf52.ini` and packages `form8-nrf52-firmware.zip`, individual application-only UF2/HEX files, and `SHA256SUMS-NRF52`. It builds and lints `form8-android-debug.apk`, then attaches it with its checksum. All builds finish before a manually triggered draft beta is created/published. The Android APK uses the checked-in public development key so development updates can preserve data; production signing is a separate process.
 
 The ESP32 web flasher continues to offer ESP32 images. Install nRF images and the APK using the [nRF52 / Android guide](https://github.com/pdxlocations/form8/wiki/nRF52-and-Android).
+
+## Downloads organized by platform
+
+Download **`form8-release.zip`** from a completed release and extract it. Its folders are:
+
+- **`esp32/`** — ESP32 app-only updates, first-install factory images, manifest, checksums, and installation notes.
+- **`nrf52/`** — nRF52840 UF2/HEX files, checksums, and SoftDevice instructions. Check `INFO_UF2.TXT` and choose the matching SoftDevice profile before flashing.
+- **`android/`** — the Android development APK and its checksum.
+- **`webflasher/`** — the website files to upload to a PHP/HTTPS host, including the offline map downloader.
+
+A root `README.txt` explains the folders; a root `SHA256SUMS` verifies all included files. The same directory layout is available under **Actions → Release firmware → completed run → Artifacts → form8-release**. For local builds, run all firmware and Android builders, then `npm run webflasher:prepare` and `python3 tools/package_release.py`; the organized tree is written to `dist/release/`.
+
+GitHub release pages display assets as a flat list, so the folders are inside the ZIP and Actions artifact. Individual firmware files and the existing platform ZIPs remain available for direct downloads and compatibility with the automatic web flasher. This packaging applies to future workflow runs; existing published releases are unchanged.
