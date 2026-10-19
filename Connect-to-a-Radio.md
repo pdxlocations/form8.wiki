@@ -82,7 +82,7 @@ On **Incidents**, the top **Delete active incident & messages…** button delete
 
 ## Refresh and action feedback
 
-Each tab has **Refresh data**, and the page also refreshes radio data automatically. A refresh keeps your current tab and unsaved edits. Status notices such as “Data refreshed” clear when you change tabs. Join, leave, send, and other asynchronous actions show progress and block duplicate submissions while working.
+Each tab has **Refresh data**, and the page also refreshes radio data automatically. A refresh keeps your current tab and unsaved edits. Large loading messages appear during startup, tab-content requests, manual refreshes, and opening a form. They disappear when the request finishes or fails; background polling stays quiet. Status notices such as “Data refreshed” clear when you change tabs. Join, leave, send, and other asynchronous actions show progress and block duplicate submissions while working.
 
 ## Switching between nodes
 
