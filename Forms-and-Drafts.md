@@ -16,6 +16,8 @@ Radio data updates every two seconds while the page is running. Each tab also ha
 
 Drafts and device archives are saved separately for each node; [switching nodes](Connect-to-a-Radio#switching-between-nodes) restores that node’s own workspace.
 
+A draft is saved only after information is entered. Automatic date/time and other defaults alone do not create one. Text, manual coordinates (including a partially entered pair), a chosen precedence, or a manually changed date/time count as content. Clearing the current draft back to blank removes its saved entry.
+
 Saved drafts with no subject are labeled **Untitled draft-1**, **Untitled draft-2**, and so on. Numbers stay with each untitled draft across saves and page reloads. When no untitled drafts remain, numbering starts again at 1. These labels do not fill in the form’s Subject field.
 
 ## Fill in the form
