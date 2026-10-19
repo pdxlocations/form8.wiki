@@ -11,6 +11,8 @@
 
 Chat uses the page’s normal scrolling, with no separate scrolling message window. The message box and emoji buttons appear at the top, followed by messages with the newest first. Each message keeps its reply and reaction controls. The small chat toolbar stays available as you scroll: **Oldest** jumps to the oldest displayed message. Incoming messages appear at the top; reading older messages or typing keeps your position.
 
+After a successful send, the input box and its saved workspace text are cleared, so that message does not reappear after reloading or switching back to the node. A failed send keeps the unsent text.
+
 The page refreshes chat and delivery information automatically; **Refresh data** also updates it without changing tabs or clearing your text. Changing incidents keeps typed text but requires **Use this text in the current incident** before sending it there.
 
 Chat messages, replies, reactions, and chat radio ACKs are **excluded from form traffic, form queued/unread counts, and the LCD's outgoing/unread counters**. They are stored separately and are not included in form archives. The low-level RX/TX diagnostic counters still count every radio packet.
