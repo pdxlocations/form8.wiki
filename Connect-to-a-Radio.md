@@ -83,3 +83,11 @@ On **Incidents**, the top **Delete active incident & messages…** button delete
 ## Refresh and action feedback
 
 Each tab has **Refresh data**, and the page also refreshes radio data automatically. A refresh keeps your current tab and unsaved edits. Status notices such as “Data refreshed” clear when you change tabs. Join, leave, send, and other asynchronous actions show progress and block duplicate submissions while working.
+
+## Switching between nodes
+
+Each node has its own client workspace, identified by its node ID. Connecting to node B puts node A’s drafts, device archives, unsent chat text, and edited settings away and loads B’s data. A new node starts with an empty client workspace. Reconnecting to A restores A’s saved workspace and refreshes its traffic. Messages from A do not become B’s outgoing messages. Late responses from the previous connection are discarded.
+
+This does not remove or offload messages from either radio. ESP32 traffic remains on its radio; nRF traffic remains in that node’s separate Android store. Appearance and downloaded basemap tiles remain shared on the device.
+
+After upgrading from an older app, unassigned device drafts and archives are kept separately. Connect to their original node, then use **Radio setup → Previous device data → Import previous device data…**. Confirm the callsign/node ID before assigning them. Older versions did not record their owner, so the app does not guess or copy them into every node’s workspace. Clearing browser/app data still removes local copies; export archives you need to keep.
