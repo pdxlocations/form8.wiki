@@ -1,18 +1,18 @@
 # Read, acknowledge, reply, or correct
 
-Open **Traffic** to see a compact message list with each form’s **From** and **To** fields alongside the routing callsigns. Click the subject or **Open** to show one message at a time. The list shows newest messages first.
+Open **Traffic** to see a compact message list with each form’s **From** and **To** fields alongside the routing callsigns. Click the subject or **Open** to show one message at a time. The list shows newest messages first. The open-message view puts the subject and Message ID at the top, followed by Back and any available Previous/Next buttons. The list heading, Refresh data button, and saved/ACK notices are hidden while reading; the receipt matrix still updates automatically.
 
-In a message, the receipt matrix’s **Human** column identifies every callsign that manually acknowledged it, including your own station and stations now offline. **—** means no human acknowledgment has been recorded for that station. The original sending station is labeled **Origin**, including when viewing your own sent form. Origin is not counted as a remote radio acknowledgment. Radio acknowledgments remain separate. After sending, the saved-message info bar updates automatically from waiting to **Radio Ack: CALLSIGN** and **Human Ack: CALLSIGN** as receipts arrive, including while you browse the traffic list. A new notification or error replaces that bar. From/To fields remain available after offloading new messages; older messages can recover them while their bodies are still stored.
+In a message, the receipt matrix’s **Human** column identifies every callsign that manually acknowledged it, including your own station and stations now offline. **—** means no human acknowledgment has been recorded for that station. The original sending station is labeled **Origin**, including when viewing your own sent form. Origin is not counted as a remote radio acknowledgment. Radio acknowledgments remain separate. After sending, the saved-message info bar updates automatically from waiting to **Radio Ack: CALLSIGN** and **Human Ack: CALLSIGN** as receipts arrive, while you browse the traffic list. It is hidden in the open-message view. A new notification or error replaces that bar. From/To fields remain available after offloading new messages; older messages can recover them while their bodies are still stored.
 
 - **Back to traffic** returns to your list page.
 - **Previous message / Next message** appear when another message is available in that view, including across pages.
-- **Acknowledge** records your station's human acknowledgment.
+- The green **Acknowledge** button records your station's human acknowledgment and changes to **Acknowledged** after success.
 - **Reply** appears on received forms. It opens Compose, focuses **7. Message / 9. Reply**, addresses the reply to the original sender’s callsign, and links it to the original form. Broadcast replies use your callsign in From. Enter your response and send it. Your own forms offer **Correction** instead of Reply. If the local draft cannot be saved, a visible error explains why.
 - **Correction** copies the original into a new draft, prefixes the subject with `Correction:`, and links it to the original. Make your changes and send it.
 
 **Sent forms cannot be edited.** For example, if you sent “Bring 10 chairs” but meant 20, use **Correction**, change the text to “Bring 20 chairs,” and send the new form. The original remains available.
 
-Radio data updates every two seconds while the page is running. Each tab also has **Refresh data**, which keeps your current tab, open message, and unsaved edits.
+Radio data updates every two seconds while the page is running. Each tab also has **Refresh data**, which keeps your current tab and unsaved edits. In Traffic, this button appears in the list; use **Back to traffic** to reach it from an open message.
 
 Drafts and device archives are saved separately for each node; [switching nodes](Connect-to-a-Radio#switching-between-nodes) restores that node’s own workspace.
 
@@ -81,4 +81,4 @@ Update firmware and Android app together for Resend. Existing receivers can acce
 
 Click **Send to radio queue** once. **Sending to radio…** appears immediately, and the send action stays locked until the request finishes. Saving locally is not proof of radio delivery; check Traffic and the receipt matrix afterward. Buttons performing asynchronous work are protected against duplicate submissions and become usable again after completion or failure.
 
-Incident actions similarly show **Joining…**, **Creating…**, or **Leaving…** while working. Other membership controls wait until that change finishes. Saved incident cards put the name and Incident ID on separate lines, with equal-width action buttons.
+Incident actions similarly show **Joining…**, **Creating…**, or **Leaving…** while working. Other membership controls wait until that change finishes. Incident cards put the name and Incident ID on separate lines, with equal-width action buttons. Incidents advertised by online nearby nodes appear only under **Nearby incidents**, even if saved locally. Their saved management controls remain available there. Other saved incidents appear under **Saved incidents on this node or app**; an incident returns there when it is no longer advertised nearby.
