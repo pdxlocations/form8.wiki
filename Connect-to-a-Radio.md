@@ -7,7 +7,7 @@ The workspace uses eight icon buttons that fit across a phone screen: **pencil =
 1. Power on the radio.
 2. In your phone or laptop's Wi-Fi settings, connect to the network shown on the radio, such as `form8-abcd`.
 3. Enter the eight-digit password shown on that radio's screen. Each radio has its own password.
-4. Stay connected even if your device reports that this Wi-Fi network has no internet.
+4. Stay connected even if your device reports that this Wi-Fi network has no internet. Bluetooth discovery is paused while any device is connected to the hotspot. Disconnect all Wi-Fi clients to make Bluetooth available again; closing the browser alone is not enough.
 5. Open **http://192.168.4.1** in your browser. Use `http`, not `https`.
 6. Open **Radio setup** and enter your callsign, such as `NET-A`.
 7. Check the radio settings, then click **Save settings**.
